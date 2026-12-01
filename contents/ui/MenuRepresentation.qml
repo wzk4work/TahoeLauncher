@@ -160,7 +160,11 @@ PlasmaCore.Dialog {
 		// implicit size and Layout hints instead, since the Dialog never writes those.
 		implicitWidth:  (root.cellSizeWidth * Plasmoid.configuration.numberColumns)+ innerPadding*2//Kirigami.Units.gridUnit*2
 		// Searchbar.height + separator.height  + categories switcher.height 
-		implicitHeight: 40 + 2 + 40 + (root.cellSizeHeight *rows) + innerPadding//550 * 1
+		// MainView is padded by innerPadding at the top and bottom, and mainItem grows
+		// into the dialog frame margins, so both have to be accounted for. Otherwise
+		// the grid ends up shorter than its rows and the last row is cut off.
+		implicitHeight: 40 + 2 + 40 + (root.cellSizeHeight *rows) + innerPadding * 2
+						- dialogSvg.margins.top - dialogSvg.margins.bottom
 		Layout.minimumWidth: implicitWidth
 		Layout.maximumWidth: implicitWidth
 		Layout.minimumHeight: implicitHeight
