@@ -151,6 +151,14 @@ msgid "Show list item description"
 msgstr "显示列表项描述"
 
 #: ../contents/ui/ConfigGeneral.qml
+msgid "Scrollbar:"
+msgstr "滚动条："
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Always show scrollbar"
+msgstr "始终显示滚动条"
+
+#: ../contents/ui/ConfigGeneral.qml
 msgid "Use system font settings"
 msgstr "使用系统字体设置"
 
